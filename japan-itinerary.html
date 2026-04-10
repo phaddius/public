@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Japan Family Trip — October 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1612;
+    --paper: #f7f4ef;
+    --paper2: #f0ece4;
+    --accent: #c0392b;
+    --accent2: #8B6914;
+    --muted: #6b6560;
+    --border: rgba(26,22,18,0.12);
+    --tokyo: #2c4a6e;
+    --hakone: #2e6e4a;
+    --kyoto: #7a3520;
+    --osaka: #7a5c14;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 60px 48px;
+    position: relative;
+    background: var(--ink);
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(192,57,43,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 80% at 20% 80%, rgba(44,74,110,0.2) 0%, transparent 50%);
+  }
+
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image: repeating-linear-gradient(
+      0deg, transparent, transparent 40px, rgba(247,244,239,0.5) 40px, rgba(247,244,239,0.5) 41px
+    ), repeating-linear-gradient(
+      90deg, transparent, transparent 40px, rgba(247,244,239,0.5) 40px, rgba(247,244,239,0.5) 41px
+    );
+  }
+
+  .hero-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(247,244,239,0.5);
+    margin-bottom: 24px;
+    position: relative;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 300;
+    color: var(--paper);
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    position: relative;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: rgba(247,244,239,0.6);
+  }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 2.5vw, 26px);
+    font-weight: 300;
+    color: rgba(247,244,239,0.55);
+    margin-top: 20px;
+    position: relative;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    margin-top: 48px;
+    position: relative;
+    animation: fadeUp 0.8s 0.3s ease both;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat { }
+  .hero-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--paper);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(247,244,239,0.4);
+    margin-top: 4px;
+  }
+
+  .hero-divider {
+    width: 0.5px;
+    background: rgba(247,244,239,0.15);
+    align-self: stretch;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    right: 48px;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(247,244,239,0.3);
+    writing-mode: vertical-rl;
+    animation: fadeUp 1s 0.6s ease both;
+  }
+
+  /* OVERVIEW STRIP */
+  .overview {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .overview-city {
+    padding: 28px 32px;
+    border-right: 0.5px solid var(--border);
+    transition: background 0.2s;
+    cursor: default;
+  }
+  .overview-city:last-child { border-right: none; }
+  .overview-city:hover { background: var(--paper2); }
+
+  .oc-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin-bottom: 12px;
+  }
+  .oc-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 4px;
+  }
+  .oc-days {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+  .oc-tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    margin-top: 10px;
+    font-weight: 500;
+  }
+
+  /* MAIN CONTENT */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  /* CITY SECTIONS */
+  .city-section {
+    padding: 80px 0;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .city-section:last-of-type { border-bottom: none; }
+
+  .city-header-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 48px;
+    align-items: start;
+    margin-bottom: 48px;
+  }
+
+  .city-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 100px;
+    font-weight: 300;
+    line-height: 1;
+    opacity: 0.08;
+    user-select: none;
+  }
+
+  .city-intro { }
+
+  .city-tag {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  .city-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  .city-duration {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .city-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .city-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    gap: 24px;
+  }
+
+  .info-card {
+    background: var(--paper2);
+    border: 0.5px solid var(--border);
+    border-radius: 2px;
+    padding: 24px;
+  }
+
+  .info-card-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .info-card ul { list-style: none; }
+  .info-card ul li {
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 5px 0;
+    border-bottom: 0.5px solid rgba(26,22,18,0.06);
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  .info-card ul li:last-child { border-bottom: none; }
+
+  .li-dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--muted);
+    flex-shrink: 0;
+    margin-top: 7px;
+  }
+
+  .li-star .li-dot { background: var(--accent); }
+  .li-star > span { font-weight: 500; }
+
+  .lodging-name {
+    font-weight: 500;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .lodging-detail {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .lodging-price {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--accent2);
+    margin-top: 6px;
+  }
+
+  /* TRAVEL CONNECTOR */
+  .travel-connector {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    margin: 0;
+  }
+
+  .tc-line {
+    flex: 1;
+    height: 0.5px;
+    background: var(--border);
+  }
+
+  .tc-content {
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .tc-method {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .tc-detail {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* TIPS SECTION */
+  .tips-section {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 80px 48px;
+  }
+
+  .tips-section .container { padding: 0; }
+
+  .tips-header {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 300;
+    margin-bottom: 8px;
+  }
+
+  .tips-sub {
+    font-size: 14px;
+    color: rgba(247,244,239,0.5);
+    margin-bottom: 48px;
+  }
+
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: rgba(247,244,239,0.1);
+    border: 0.5px solid rgba(247,244,239,0.1);
+  }
+
+  .tip-card {
+    background: var(--ink);
+    padding: 32px;
+    transition: background 0.2s;
+  }
+  .tip-card:hover { background: #252019; }
+
+  .tip-icon {
+    font-size: 22px;
+    margin-bottom: 14px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: rgba(247,244,239,0.35);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .tip-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 8px;
+    color: var(--paper);
+  }
+
+  .tip-body {
+    font-size: 13px;
+    color: rgba(247,244,239,0.6);
+    line-height: 1.7;
+  }
+
+  .tip-body strong {
+    color: rgba(247,244,239,0.85);
+    font-weight: 500;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 40px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 0.5px solid var(--border);
+    flex-wrap: gap;
+    gap: 16px;
+  }
+
+  .footer-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+  }
+
+  .footer-note {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 800px) {
+    .hero { padding: 40px 24px 48px; }
+    .scroll-hint { display: none; }
+    .overview { grid-template-columns: repeat(2, 1fr); }
+    .overview-city { border-bottom: 0.5px solid var(--border); }
+    .container { padding: 0 24px; }
+    .city-header-row { grid-template-columns: 1fr; gap: 0; }
+    .city-number { display: none; }
+    .city-grid { grid-template-columns: 1fr; }
+    .tips-section { padding: 60px 24px; }
+    .tips-grid { grid-template-columns: 1fr; }
+    footer { padding: 32px 24px; flex-direction: column; align-items: flex-start; }
+    .city-section { padding: 56px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-label">Family trip · October 2026</div>
+  <h1>Japan<br><em>in autumn</em></h1>
+  <p class="hero-sub">Tokyo · Hakone · Kyoto · Osaka</p>
+  <div class="hero-meta">
+    <div class="hero-stat">
+      <div class="hero-stat-num">12</div>
+      <div class="hero-stat-label">Days</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">4</div>
+      <div class="hero-stat-label">Cities</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">4</div>
+      <div class="hero-stat-label">Travellers</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">2</div>
+      <div class="hero-stat-label">Kids (5 &amp; 7)</div>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll to explore</div>
+</section>
+
+<!-- OVERVIEW STRIP -->
+<div class="overview">
+  <div class="overview-city">
+    <div class="oc-dot" style="background:#2c4a6e"></div>
+    <div class="oc-name">Tokyo</div>
+    <div class="oc-days">Days 1–5 · 4 nights</div>
+    <div class="oc-tag" style="background:#e8eef5;color:#2c4a6e">Megacity base</div>
+  </div>
+  <div class="overview-city">
+    <div class="oc-dot" style="background:#2e6e4a"></div>
+    <div class="oc-name">Hakone</div>
+    <div class="oc-days">Days 6–7 · 2 nights</div>
+    <div class="oc-tag" style="background:#e4f0ea;color:#2e6e4a">Nature &amp; onsen</div>
+  </div>
+  <div class="overview-city">
+    <div class="oc-dot" style="background:#7a3520"></div>
+    <div class="oc-name">Kyoto</div>
+    <div class="oc-days">Days 8–10 · 3 nights</div>
+    <div class="oc-tag" style="background:#f5ece8;color:#7a3520">Temples &amp; culture</div>
+  </div>
+  <div class="overview-city">
+    <div class="oc-dot" style="background:#7a5c14"></div>
+    <div class="oc-name">Osaka</div>
+    <div class="oc-days">Days 11–12 · 2 nights</div>
+    <div class="oc-tag" style="background:#f5f0e0;color:#7a5c14">Food &amp; energy</div>
+  </div>
+</div>
+
+<!-- TOKYO -->
+<div class="container">
+<section class="city-section fade-in">
+  <div class="city-header-row">
+    <div class="city-number" style="color:var(--tokyo)">01</div>
+    <div class="city-intro">
+      <div class="city-tag" style="color:var(--tokyo)">Days 1–5 · 4 nights</div>
+      <h2 class="city-name">Tokyo</h2>
+      <div class="city-duration">Fly in · Jet lag day built in · Leave for Hakone on Day 6 morning</div>
+      <p class="city-tagline">The world's largest city and your family's first taste of Japan — loud, layered, endlessly surprising.</p>
+    </div>
+  </div>
+  <div class="city-grid">
+    <div class="info-card">
+      <div class="info-card-label">Attractions</div>
+      <ul>
+        <li class="li-star"><div class="li-dot"></div><span>Ghibli Museum (Mitaka) — book tickets the moment they open; releases on the 10th of each month via Lawson</span></li>
+        <li class="li-star"><div class="li-dot"></div><span>teamLab Borderless — immersive digital art at Azabudai Hills; plan 2–3 hours</span></li>
+        <li><div class="li-dot"></div><span>Akihabara — anime nostalgia for you, sensory overload (good) for the kids</span></li>
+        <li><div class="li-dot"></div><span>Shibuya scramble crossing + Harajuku's Takeshita Street</span></li>
+        <li><div class="li-dot"></div><span>Tsukiji Outer Market — breakfast of tamagoyaki and fresh sushi</span></li>
+        <li><div class="li-dot"></div><span>Nikko day trip (optional) — Toshogu Shrine, Kegon Falls, Edo Wonderland theme park</span></li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Lodging</div>
+      <div class="lodging-name">Western hotel</div>
+      <div class="lodging-detail">Shinjuku or Shibuya area. Book a family room or interconnecting rooms — standard Japanese rooms are small. Shinjuku gives easy access to the Odakyu line for Hakone and the Ghibli Museum train.</div>
+      <div class="lodging-price">¥25,000–40,000 / night</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Food highlights</div>
+      <ul>
+        <li><div class="li-dot"></div><span>Ramen — a dedicated lunch at a proper shop</span></li>
+        <li><div class="li-dot"></div><span>Kaiten-zushi (conveyor belt sushi)</span></li>
+        <li><div class="li-dot"></div><span>Izakaya dinner — order everything</span></li>
+        <li><div class="li-dot"></div><span>7-Eleven onigiri, melon bread, Pocky — kids love the convenience stores</span></li>
+        <li><div class="li-dot"></div><span>Tsukiji morning snacks</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- TRAVEL: TOKYO → HAKONE -->
+<div class="container">
+  <div class="travel-connector fade-in">
+    <div class="tc-line"></div>
+    <div class="tc-content">
+      <div class="tc-method">Romancecar train from Shinjuku</div>
+      <div class="tc-detail">85 minutes · Not JR Pass covered · ¥2,500/person · Scenic, worth it</div>
+    </div>
+    <div class="tc-line"></div>
+  </div>
+</div>
+
+<!-- HAKONE -->
+<div class="container">
+<section class="city-section fade-in">
+  <div class="city-header-row">
+    <div class="city-number" style="color:var(--hakone)">02</div>
+    <div class="city-intro">
+      <div class="city-tag" style="color:var(--hakone)">Days 6–7 · 2 nights</div>
+      <h2 class="city-name">Hakone</h2>
+      <div class="city-duration">Mid-trip reset · Nature, hot springs, Mt. Fuji views</div>
+      <p class="city-tagline">The most uniquely Japanese night of the trip. Tatami floors, yukata robes, kaiseki dinner, and Fuji at dawn.</p>
+    </div>
+  </div>
+  <div class="city-grid">
+    <div class="info-card">
+      <div class="info-card-label">Attractions</div>
+      <ul>
+        <li class="li-star"><div class="li-dot"></div><span>Hakone Open Air Museum — world-class sculpture park with a children's play area; needs 3+ hours</span></li>
+        <li class="li-star"><div class="li-dot"></div><span>Owakudani ropeway — over the active volcanic valley; kids love the drama</span></li>
+        <li><div class="li-dot"></div><span>Lake Ashi cruise — panoramic views of Fuji and the surrounding mountains</span></li>
+        <li><div class="li-dot"></div><span>Mt. Fuji views — two mornings for weather insurance; Fuji hides in clouds often</span></li>
+        <li><div class="li-dot"></div><span>Hakone town wander — cafes, galleries, sake</span></li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Lodging</div>
+      <div class="lodging-name">Ryokan — traditional inn</div>
+      <div class="lodging-detail">The non-negotiable splurge of the trip. Sleep on futons, wear yukata robes, soak in a private onsen bath (request this specifically for families), eat a multi-course kaiseki dinner included in the rate. Gora or Miyanoshita area recommended.</div>
+      <div class="lodging-price">¥50,000–80,000 / night (meals included)</div>
+      <div style="margin-top:10px;font-size:12px;color:var(--accent);font-weight:500">Book 6+ months ahead — fills fast</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Food highlights</div>
+      <ul>
+        <li class="li-star"><div class="li-dot"></div><span>Kaiseki dinner at the ryokan — a multi-course event</span></li>
+        <li><div class="li-dot"></div><span>Ryokan breakfast — traditional Japanese, included</span></li>
+        <li><div class="li-dot"></div><span>Kuro tamago — black eggs hard-boiled in Owakudani's volcanic springs</span></li>
+        <li><div class="li-dot"></div><span>Mountain soba in Hakone town</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- TRAVEL: HAKONE → KYOTO -->
+<div class="container">
+  <div class="travel-connector fade-in">
+    <div class="tc-line"></div>
+    <div class="tc-content">
+      <div class="tc-method">Shinkansen from Odawara</div>
+      <div class="tc-detail">~2 hours to Kyoto · JR Pass covered (take Hikari, not Nozomi) · Grab ekiben bento at the platform</div>
+    </div>
+    <div class="tc-line"></div>
+  </div>
+</div>
+
+<!-- KYOTO -->
+<div class="container">
+<section class="city-section fade-in">
+  <div class="city-header-row">
+    <div class="city-number" style="color:var(--kyoto)">03</div>
+    <div class="city-intro">
+      <div class="city-tag" style="color:var(--kyoto)">Days 8–10 · 3 nights</div>
+      <h2 class="city-name">Kyoto</h2>
+      <div class="city-duration">Cultural heart of Japan · Plus Nara day trip</div>
+      <p class="city-tagline">Ancient temples, thousands of torii gates, bamboo groves, and free-roaming deer in Nara. Kyoto rewards slowness.</p>
+    </div>
+  </div>
+  <div class="city-grid">
+    <div class="info-card">
+      <div class="info-card-label">Attractions</div>
+      <ul>
+        <li class="li-star"><div class="li-dot"></div><span>Fushimi Inari Taisha — thousands of torii gates; go early morning for atmosphere without crowds</span></li>
+        <li class="li-star"><div class="li-dot"></div><span>Nara day trip — 1,200 free-roaming sacred deer that bow for crackers; Todai-ji's giant Buddha; 45 min by train</span></li>
+        <li><div class="li-dot"></div><span>Arashiyama bamboo grove + Tenryu-ji garden + rickshaw ride</span></li>
+        <li><div class="li-dot"></div><span>Gion district evening stroll — lantern-lit streets, chance of spotting geiko</span></li>
+        <li><div class="li-dot"></div><span>Nishiki Market — "Kyoto's kitchen"; street snacks, pickles, tofu, mochi</span></li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Lodging</div>
+      <div class="lodging-name">Mix recommended</div>
+      <div class="lodging-detail">1 night in a ryokan (Higashiyama district, walkable to Gion) + 2 nights in a hotel near Kyoto Station. Alternatively a machiya townhouse rental gives the family a whole traditional house to yourselves.</div>
+      <div class="lodging-price">¥20,000–35,000 / night</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Food highlights</div>
+      <ul>
+        <li><div class="li-dot"></div><span>Nishiki Market street food — grilled skewers, tamagoyaki, dashi-soaked tofu</span></li>
+        <li><div class="li-dot"></div><span>Matcha everything — ice cream, lattes, wagashi sweets</span></li>
+        <li><div class="li-dot"></div><span>Obanzai — Kyoto's tradition of small home-cooked dishes</span></li>
+        <li><div class="li-dot"></div><span>Ramen and udon for the kids</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- TRAVEL: KYOTO → OSAKA -->
+<div class="container">
+  <div class="travel-connector fade-in">
+    <div class="tc-line"></div>
+    <div class="tc-content">
+      <div class="tc-method">Shinkansen or Hankyu Line</div>
+      <div class="tc-detail">15–30 minutes · Practically the same city · Barely noticeable as travel</div>
+    </div>
+    <div class="tc-line"></div>
+  </div>
+</div>
+
+<!-- OSAKA -->
+<div class="container">
+<section class="city-section fade-in">
+  <div class="city-header-row">
+    <div class="city-number" style="color:var(--osaka)">04</div>
+    <div class="city-intro">
+      <div class="city-tag" style="color:var(--osaka)">Days 11–12 · 2 nights</div>
+      <h2 class="city-name">Osaka</h2>
+      <div class="city-duration">Japan's food capital · Fly home from KIX</div>
+      <p class="city-tagline">Louder, looser, and hungrier than everywhere else. End the trip with an explosion of street food and castle-top views.</p>
+    </div>
+  </div>
+  <div class="city-grid">
+    <div class="info-card">
+      <div class="info-card-label">Attractions</div>
+      <ul>
+        <li class="li-star"><div class="li-dot"></div><span>Dotonbori — neon-lit canal district; street food, giant mechanical crab, pure Osaka energy</span></li>
+        <li><div class="li-dot"></div><span>Osaka Castle — impressive for kids; good views from the top</span></li>
+        <li><div class="li-dot"></div><span>Kuromon Market — covered food market; fresh sashimi and grilled scallops at 9am</span></li>
+        <li><div class="li-dot"></div><span>Den Den Town — Osaka's anime and retro gaming district</span></li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Lodging</div>
+      <div class="lodging-name">Hotel — Namba or Shinsaibashi</div>
+      <div class="lodging-detail">Both areas put Dotonbori within easy walking distance. Fly home from Kansai International Airport (KIX) — no backtracking to Tokyo needed. Haruka Express from Osaka to KIX takes 50 minutes.</div>
+      <div class="lodging-price">¥20,000–35,000 / night</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Food highlights</div>
+      <ul>
+        <li class="li-star"><div class="li-dot"></div><span>Takoyaki — octopus balls, the Osaka street food obsession</span></li>
+        <li class="li-star"><div class="li-dot"></div><span>Okonomiyaki — Osaka-style savory pancake, totally different from Hiroshima's</span></li>
+        <li><div class="li-dot"></div><span>Kushikatsu — deep-fried skewers of everything imaginable; don't double-dip</span></li>
+        <li><div class="li-dot"></div><span>Kuromon Market morning crawl</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ESSENTIAL TIPS -->
+<section class="tips-section">
+  <div style="max-width:1100px;margin:0 auto;">
+    <h2 class="tips-header">Before you go</h2>
+    <p class="tips-sub">Four things that will make or break this trip</p>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">Passes &amp; Cards</div>
+        <div class="tip-title">JR Pass + Suica card</div>
+        <div class="tip-body">Buy a <strong>14-day JR Pass</strong> before leaving the US (~$550 adult, ~$275 child) — it cannot be purchased in Japan. It covers all Shinkansen (take Hikari, not Nozomi), local JR trains, and the Haruka airport express. Load a <strong>Suica card</strong> onto your iPhone or Android — it works on every subway, bus, and local train in every city, and pays at convenience stores.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">Booking priority</div>
+        <div class="tip-title">Ghibli Museum tickets</div>
+        <div class="tip-body">The single most time-sensitive booking on the trip. Tickets release on the <strong>10th of each month</strong> for the following month via the Lawson ticket system. For an October 2026 trip you need the September 10th release. They sell out within minutes. Set a calendar alert now. The museum is unlike anything else — designed to feel like you're inside a Miyazaki film.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">Logistics</div>
+        <div class="tip-title">Luggage forwarding (takuhaibin)</div>
+        <div class="tip-body">For ~<strong>¥1,500–2,000 per bag</strong>, your hotel ships your suitcases to your next hotel overnight. You travel between cities carrying only a daypack. With a 5 and 7-year-old this is not a luxury — it's essential. Arrange at any convenience store or hotel front desk the evening before you travel.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">Autumn foliage</div>
+        <div class="tip-title">Foliage timing note</div>
+        <div class="tip-body">Early October is <strong>ahead of peak foliage</strong> for Tokyo and Kyoto (those peak in late November). You will see early-stage color in Hakone and genuine autumn color at higher elevations like Nikko's Lake Chuzenji. The upside: far fewer crowds at every temple, shrine, and attraction compared to November travel.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-title">Japan · October 2026</div>
+  <div class="footer-note">12 days · Family of 4 · Tokyo · Hakone · Kyoto · Osaka</div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
